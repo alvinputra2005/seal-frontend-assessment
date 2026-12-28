@@ -4,4 +4,5 @@ export interface NewsArticle {
   description: string
   image: string
   publishedAt: string
+  category?: string
 }
