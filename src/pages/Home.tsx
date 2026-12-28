@@ -3,14 +3,25 @@ import { useState } from 'react'
 import Navbar from '../components/Navbar'
 import Headline from '../components/Headline'
 import PopularNews from '../components/PopularNews'
+import RecommendedNews from '../components/RecommendedNews'
 
 import type { Category } from '../components/Navbar'
 import type { NewsArticle } from '../types/news'
 
 import headlineImage from '../assets/headline.jpg'
+
 import popularImage1 from '../assets/popular-1.jpg'
 import popularImage2 from '../assets/popular-2.jpg'
 import popularImage3 from '../assets/popular-3.jpg'
+
+import recommendedImage1 from '../assets/recommended-1.jpg'
+import recommendedImage2 from '../assets/recommended-2.jpg'
+import recommendedImage3 from '../assets/recommended-3.jpg'
+import recommendedImage4 from '../assets/recommended-4.jpg'
+import recommendedImage5 from '../assets/recommended-5.jpg'
+import recommendedImage6 from '../assets/recommended-6.jpg'
+import recommendedImage7 from '../assets/recommended-7.jpg'
+import recommendedImage8 from '../assets/recommended-8.jpg'
 
 const headlineArticles: NewsArticle[] = [
   {
@@ -54,6 +65,81 @@ const popularArticles: NewsArticle[] = [
   },
 ]
 
+const recommendedArticles: NewsArticle[] = [
+  {
+    id: '5',
+    title:
+      'Pj. Gubernur Adhy Tekankan Pelayanan Berkualitas saat Sharing Session di RSUD Dr. Soetomo',
+    description: '',
+    image: recommendedImage1,
+    category: 'Nasional',
+    publishedAt: '22 Jan 2024',
+  },
+  {
+    id: '6',
+    title:
+      'Flypass Bonanza dan Heli Bell 505 Warnai Tupdik dan Wing Day 11 Penerbang TNI AL',
+    description: '',
+    image: recommendedImage2,
+    category: 'Nasional',
+    publishedAt: '22 Jan 2024',
+  },
+  {
+    id: '7',
+    title:
+      'Perwira Penerbangan TNI AL Raih Gelar Double Degree di PSL Université Paris',
+    description: '',
+    image: recommendedImage3,
+    category: 'Nasional',
+    publishedAt: '22 Jan 2024',
+  },
+  {
+    id: '8',
+    title:
+      'Bank Jatim QRIS Ramadan Vaganza Resmi Dibuka Selama Sepekan',
+    description: '',
+    image: recommendedImage4,
+    category: 'Nasional',
+    publishedAt: '22 Jan 2024',
+  },
+  {
+    id: '9',
+    title:
+      'PLN Sukses Lakukan Pemeliharaan GIS 2 Tahunan PMT GISTET 500kV Gresik',
+    description: '',
+    image: recommendedImage5,
+    category: 'Nasional',
+    publishedAt: '22 Jan 2024',
+  },
+  {
+    id: '10',
+    title:
+      'Baru Pertama di Indonesia, Profesor ITS Ciptakan Bahan Antiradar',
+    description: '',
+    image: recommendedImage6,
+    category: 'Nasional',
+    publishedAt: '22 Jan 2024',
+  },
+  {
+    id: '11',
+    title:
+      'BKD Jatim Bersama BNN Gelar Tes Narkoba Bagi Pegawai Non ASN',
+    description: '',
+    image: recommendedImage7,
+    category: 'Nasional',
+    publishedAt: '22 Jan 2024',
+  },
+  {
+    id: '12',
+    title:
+      'Bank Indonesia Prediksi Ekonomi Jatim 2024 Tumbuh Lebih Tinggi',
+    description: '',
+    image: recommendedImage8,
+    category: 'Nasional',
+    publishedAt: '22 Jan 2024',
+  },
+]
+
 export default function Home() {
   const [activeCategory, setActiveCategory] =
     useState<Category>('Beranda')
@@ -73,6 +159,8 @@ export default function Home() {
         <Headline articles={headlineArticles} />
 
         <PopularNews articles={popularArticles} />
+
+        <RecommendedNews articles={recommendedArticles} />
       </main>
     </>
   )
