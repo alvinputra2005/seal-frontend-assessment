@@ -1,19 +1,25 @@
 import { useState } from 'react'
 
+// Components
 import Navbar from '../components/Navbar'
 import Headline from '../components/Headline'
 import PopularNews from '../components/PopularNews'
 import RecommendedNews from '../components/RecommendedNews'
+import PromotionalBanner from '../components/PromotionalBanner'
 
+// Types
 import type { Category } from '../components/Navbar'
 import type { NewsArticle } from '../types/news'
 
+// Headline assets
 import headlineImage from '../assets/headline.jpg'
 
+// Popular news assets
 import popularImage1 from '../assets/popular-1.jpg'
 import popularImage2 from '../assets/popular-2.jpg'
 import popularImage3 from '../assets/popular-3.jpg'
 
+// Recommended news assets
 import recommendedImage1 from '../assets/recommended-1.jpg'
 import recommendedImage2 from '../assets/recommended-2.jpg'
 import recommendedImage3 from '../assets/recommended-3.jpg'
@@ -23,6 +29,7 @@ import recommendedImage6 from '../assets/recommended-6.jpg'
 import recommendedImage7 from '../assets/recommended-7.jpg'
 import recommendedImage8 from '../assets/recommended-8.jpg'
 
+// Headline articles
 const headlineArticles: NewsArticle[] = [
   {
     id: '1',
@@ -35,6 +42,7 @@ const headlineArticles: NewsArticle[] = [
   },
 ]
 
+// Popular articles
 const popularArticles: NewsArticle[] = [
   {
     id: '2',
@@ -65,6 +73,7 @@ const popularArticles: NewsArticle[] = [
   },
 ]
 
+// Recommended articles
 const recommendedArticles: NewsArticle[] = [
   {
     id: '5',
@@ -140,6 +149,7 @@ const recommendedArticles: NewsArticle[] = [
   },
 ]
 
+// Home page
 export default function Home() {
   const [activeCategory, setActiveCategory] =
     useState<Category>('Beranda')
@@ -161,6 +171,8 @@ export default function Home() {
         <PopularNews articles={popularArticles} />
 
         <RecommendedNews articles={recommendedArticles} />
+
+        <PromotionalBanner />
       </main>
     </>
   )
