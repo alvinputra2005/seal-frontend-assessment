@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 import type { NewsArticle } from '../types/news'
 
 interface PopularNewsCardProps {
@@ -10,9 +12,16 @@ export default function PopularNewsCard({
   rank,
 }: PopularNewsCardProps) {
   return (
-    <article className="flex min-h-[160px] items-start
-      gap-4 rounded-xl p-4">
-
+    <Link
+      to={`/news/${article.id}`}
+      className="group flex min-h-[160px]
+        items-start gap-4 rounded-xl p-4
+        transition-colors duration-200
+        hover:bg-[#F7FBFF]
+        focus-visible:outline-2
+        focus-visible:outline-[#0090FF]"
+    >
+      {/* Thumbnail */}
       <div className="relative shrink-0">
         <img
           src={article.image}
@@ -22,6 +31,7 @@ export default function PopularNewsCard({
             object-cover sm:h-[128px] sm:w-[147px]"
         />
 
+        {/* Ranking */}
         <span
           className="absolute -left-3 -top-3 flex size-9
             items-center justify-center rounded-full
@@ -31,28 +41,42 @@ export default function PopularNewsCard({
         </span>
       </div>
 
+      {/* News information */}
       <div className="flex min-w-0 flex-1 flex-col gap-4">
-
-        <h3 className="line-clamp-3 text-base
-          font-medium leading-[22px] text-[#333333]">
+        <h3
+          className="line-clamp-3 text-base
+            font-medium leading-[22px] text-[#333333]
+            transition-colors duration-200
+            group-hover:text-[#0099FF]"
+        >
           {article.title}
         </h3>
 
-        <div className="flex flex-wrap items-center
-          gap-2 text-sm">
+        {/* Category and published date */}
+        <div
+          className="flex flex-wrap items-center
+            gap-2 text-sm"
+        >
+          {article.category && (
+            <>
+              <span className="font-medium text-[#0099FF]">
+                {article.category}
+              </span>
 
-          <span className="font-medium text-[#0099FF]">
-            {article.category}
-          </span>
-
-          <span className="text-gray-300">•</span>
+              <span
+                aria-hidden="true"
+                className="text-gray-300"
+              >
+                •
+              </span>
+            </>
+          )}
 
           <span className="text-[#666666]">
             {article.publishedAt}
           </span>
-
         </div>
       </div>
-    </article>
+    </Link>
   )
 }

@@ -5,4 +5,7 @@ export interface NewsArticle {
   image: string
   publishedAt: string
   category?: string
+  content?: string[]
+  caption?: string
+  sourceUrl?: string
 }
