@@ -6,6 +6,7 @@ import Headline from '../components/Headline'
 import PopularNews from '../components/PopularNews'
 import RecommendedNews from '../components/RecommendedNews'
 import PromotionalBanner from '../components/PromotionalBanner'
+import Footer from '../components/Footer'
 
 // Types
 import type { Category } from '../components/Navbar'
@@ -156,11 +157,13 @@ export default function Home() {
 
   return (
     <>
+      {/* Navigation bar */}
       <Navbar
         activeCategory={activeCategory}
         onCategoryChange={setActiveCategory}
       />
 
+      {/* Main content */}
       <main
         className="mx-auto flex min-h-screen
         max-w-[1440px] flex-col gap-16 px-5 py-8
@@ -174,6 +177,9 @@ export default function Home() {
 
         <PromotionalBanner />
       </main>
+
+      {/* Footer */}
+      <Footer onCategoryChange={setActiveCategory} />
     </>
   )
 }
