@@ -3,10 +3,12 @@ import type { NewsArticle } from '../types/news'
 
 interface PopularNewsProps {
   articles: NewsArticle[]
+  title?: string
 }
 
 export default function PopularNews({
   articles,
+  title = 'Berita Pilihan ANTARA',
 }: PopularNewsProps) {
   return (
     <section
@@ -23,7 +25,7 @@ export default function PopularNews({
           className="text-2xl font-semibold
             leading-[34px] text-[#111111]"
         >
-          Berita Terpopuler
+          {title}
         </h2>
       </div>
 

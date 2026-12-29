@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 
 import {
@@ -9,8 +9,6 @@ import {
 import SectionHeading from './SectionHeading'
 
 import avatarUser from '../../assets/avatar-user.png'
-import avatarComment1 from '../../assets/avatar-comment-1.png'
-import avatarComment2 from '../../assets/avatar-comment-2.png'
 
 interface Comment {
   id: string
@@ -29,37 +27,15 @@ interface ReplyTarget {
 
 const MAX_LENGTH = 50
 
-const initialComments: Comment[] = [
-  {
-    id: 'comment-1',
-
-    name: 'UJANG YUSMEIDI S.P., M.Agr.',
-
-    avatar: avatarComment1,
-
-    message:
-      'Mohon maaf, apakah sertifikatnya sudah tidak dapat diunduh? Karena saya mau download ada konfirmasi bahwa TOTP aktivasi salah. Bagaimana ya solusinya?',
-
-    date: '28 Mar 2024 11:15',
-
-    replies: [
-      {
-        id: 'reply-1',
-
-        name: 'DINA RIKHA RIYANAWATI, S.Pd',
-
-        avatar: avatarComment2,
-
-        message:
-          'saya mengunduh sertifikatnya kok juga belumbisa',
-
-        date: '28 Mar 2024 11:15',
-
-        replies: [],
-      },
-    ],
-  },
-]
+// The API provides news only. Comments belong to this browser session.
+function readComments(articleId: string): Comment[] {
+  try {
+    const saved: unknown = JSON.parse(sessionStorage.getItem('berita-kini:comments:' + articleId) ?? '[]')
+    return Array.isArray(saved) ? saved : []
+  } catch {
+    return []
+  }
+}
 
 function formatDate() {
   return new Intl.DateTimeFormat('id-ID', {
@@ -74,7 +50,7 @@ function formatDate() {
 
 function createComment(message: string): Comment {
   return {
-    id: crypto.randomUUID(),
+    id: globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36) + Math.random().toString(36).slice(2),
 
     name: 'Anda',
 
@@ -88,9 +64,17 @@ function createComment(message: string): Comment {
   }
 }
 
-export default function CommentSection() {
+export default function CommentSection({ articleId }: { articleId: string }) {
   const [comments, setComments] =
-    useState<Comment[]>(initialComments)
+    useState<Comment[]>(() => readComments(articleId))
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('berita-kini:comments:' + articleId, JSON.stringify(comments))
+    } catch {
+      // Disabled storage or full quota should not block local commenting.
+    }
+  }, [articleId, comments])
 
   const [message, setMessage] = useState('')
 
@@ -323,6 +307,9 @@ export default function CommentSection() {
     >
       {/* Section heading */}
       <SectionHeading title="Komentar" />
+      <p className="text-sm text-[#526071]">
+        Komentar tersimpan hanya dalam sesi browser ini dan belum dikirim ke server.
+      </p>
 
       <div className="nd-comments-content">
         {/* Main comment form */}
@@ -365,6 +352,9 @@ export default function CommentSection() {
 
         {/* Comment list */}
         <div className="nd-comment-list">
+          {visibleComments.length === 0 && (
+            <p className="py-5 text-sm text-[#526071]">Belum ada komentar pada sesi ini.</p>
+          )}
           {visibleComments.map((comment) => (
             <div
               key={comment.id}

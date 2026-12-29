@@ -19,7 +19,8 @@ export default function RecommendedNews({
   const [currentPage, setCurrentPage] = useState(1)
 
   const filteredArticles = articles.filter((article) =>
-    article.title
+    [article.title, article.description, article.category, article.source]
+      .join(' ')
       .toLowerCase()
       .includes(searchQuery.trim().toLowerCase()),
   )

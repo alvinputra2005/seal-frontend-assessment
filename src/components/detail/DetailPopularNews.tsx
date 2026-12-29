@@ -1,3 +1,4 @@
+import NewsImage from '../NewsImage'
 import { Link } from 'react-router-dom'
 
 // Types
@@ -9,14 +10,16 @@ import NewsMeta from './NewsMeta'
 
 interface DetailPopularNewsProps {
   articles: NewsArticle[]
+  title?: string
 }
 
 export default function DetailPopularNews({
   articles,
+  title = 'Berita Pilihan ANTARA',
 }: DetailPopularNewsProps) {
   return (
     <aside className="nd-popular">
-      <SectionHeading title="Berita Terpopuler" />
+      <SectionHeading title={title} />
 
       <ol className="nd-popular-list">
         {articles.slice(0, 3).map((article, index) => (
@@ -26,7 +29,7 @@ export default function DetailPopularNews({
               className="nd-popular-card"
             >
               <div className="nd-popular-thumbnail">
-                <img
+                <NewsImage
                   src={article.image}
                   alt={article.title}
                   loading="lazy"

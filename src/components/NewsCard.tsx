@@ -1,3 +1,4 @@
+import NewsImage from './NewsImage'
 import { Link } from 'react-router-dom'
 
 import type { NewsArticle } from '../types/news'
@@ -19,7 +20,7 @@ export default function NewsCard({
         focus-visible:outline-[#0090FF]"
     >
       {/* News thumbnail */}
-      <img
+      <NewsImage
         src={article.image}
         alt={article.title}
         loading="lazy"

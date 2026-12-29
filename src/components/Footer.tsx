@@ -1,23 +1,13 @@
 import NewsletterForm from './NewsletterForm'
 
-import type { Category } from './Navbar'
+import { categories } from '../data/categories'
+import type { Category } from '../data/categories'
 
 // Footer assets
 import footerLogo from '../assets/logo-footer.png'
 import youtubeIcon from '../assets/icon-youtube.png'
 import instagramIcon from '../assets/icon-instagram.png'
 import facebookIcon from '../assets/icon-facebook.png'
-
-// Navigation menus
-const navigationLinks: Category[] = [
-  'Beranda',
-  'Terbaru',
-  'Hiburan',
-  'Gaya Hidup',
-  'Olahraga',
-  'Nasional',
-  'Internasional',
-]
 
 // Help menus
 const helpLinks = [
@@ -136,7 +126,7 @@ export default function Footer({
           </h2>
 
           <ul className="flex flex-col gap-4">
-            {navigationLinks.map((category) => (
+            {categories.map((category) => (
               <li key={category}>
                 {onCategoryChange ? (
                   <button

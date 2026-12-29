@@ -8,4 +8,6 @@ export interface NewsArticle {
   content?: string[]
   caption?: string
   sourceUrl?: string
+  source?: 'CNN Indonesia' | 'ANTARA'
+  publishedTimestamp?: number
 }

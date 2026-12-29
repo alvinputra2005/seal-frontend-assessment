@@ -1,3 +1,4 @@
+import NewsImage from './NewsImage'
 import { Link } from 'react-router-dom'
 
 import type { NewsArticle } from '../types/news'
@@ -23,7 +24,7 @@ export default function PopularNewsCard({
     >
       {/* Thumbnail */}
       <div className="relative shrink-0">
-        <img
+        <NewsImage
           src={article.image}
           alt={article.title}
           loading="lazy"

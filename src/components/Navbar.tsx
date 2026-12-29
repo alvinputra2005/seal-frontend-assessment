@@ -1,18 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
-import logo from '../assets/logo.svg'
-
-const categories = [
-  'Beranda',
-  'Terbaru',
-  'Hiburan',
-  'Gaya Hidup',
-  'Olahraga',
-  'Nasional',
-  'Internasional',
-] as const
-
-export type Category = (typeof categories)[number]
+import logo from '../assets/Logo.svg'
+import { categories } from '../data/categories'
+import type { Category } from '../data/categories'
+export type { Category } from '../data/categories'
 
 interface NavbarProps {
   activeCategory: Category
@@ -75,7 +66,7 @@ export default function Navbar({
 
         <nav
           aria-label="Navigasi utama"
-          className="hidden items-center gap-8 lg:flex"
+          className="hidden items-center gap-4 xl:flex 2xl:gap-7"
         >
           {categories.map((category) => (
             <button
@@ -104,7 +95,7 @@ export default function Navbar({
           aria-label={isMenuOpen ? 'Tutup menu' : 'Buka menu'}
           aria-expanded={isMenuOpen}
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className={`lg:hidden ${
+          className={`xl:hidden ${
             isScrolled ? 'text-white' : 'text-gray-800'
           }`}
         >
@@ -116,7 +107,7 @@ export default function Navbar({
         <nav
           aria-label="Navigasi mobile"
           className="flex flex-col gap-4 border-t
-          border-gray-200 bg-white px-5 py-5 lg:hidden"
+          border-gray-200 bg-white px-5 py-5 xl:hidden"
         >
           {categories.map((category) => (
             <button

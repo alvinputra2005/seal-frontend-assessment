@@ -1,3 +1,4 @@
+import NewsImage from '../NewsImage'
 import { Link } from 'react-router-dom'
 
 // Types
@@ -9,10 +10,12 @@ import NewsMeta from './NewsMeta'
 
 interface RelatedNewsProps {
   articles: NewsArticle[]
+  category?: string
 }
 
 export default function RelatedNews({
   articles,
+  category,
 }: RelatedNewsProps) {
   if (articles.length === 0) return null
 
@@ -23,7 +26,7 @@ export default function RelatedNews({
         <SectionHeading title="Berita Terkait" />
 
         <Link
-          to="/#recommended-news"
+          to={category ? `/?category=${encodeURIComponent(category)}#recommended-news` : "/#recommended-news"}
           className="nd-secondary-button"
         >
           Lihat Semua
@@ -38,7 +41,7 @@ export default function RelatedNews({
             className="nd-related-card"
           >
             <Link to={`/news/${article.id}`}>
-              <img
+              <NewsImage
                 src={article.image}
                 alt={article.title}
                 loading="lazy"

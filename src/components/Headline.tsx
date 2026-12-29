@@ -1,3 +1,4 @@
+import NewsImage from './NewsImage'
 import { useState } from 'react'
 
 import {
@@ -84,7 +85,7 @@ export default function Headline({
             className="max-w-[540px] text-base
               leading-[26px] text-[#666666]"
           >
-            {article.description}
+            {article.description || 'Ringkasan belum tersedia. Buka detail untuk membaca di sumber asli.'}
           </p>
 
           {/* Published date */}
@@ -123,7 +124,7 @@ export default function Headline({
             focus-visible:outline-[#0090FF]"
           aria-label={`Baca berita: ${article.title}`}
         >
-          <img
+          <NewsImage
             src={article.image}
             alt={article.title}
             className="aspect-[640/416] w-full
